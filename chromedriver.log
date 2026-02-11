@@ -1,0 +1,250 @@
+[1770808948.872][INFO]: Starting ChromeDriver 144.0.7559.133 (7da823b1d594d1b49797911900e003ec96a8c0e7-refs/branch-heads/7559@{#4253}) on port 27131
+[1770808948.872][INFO]: Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+[1770808948.877][INFO]: ChromeDriver was started successfully on port 27131
+[1770808949.094][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND InitSession {
+   "capabilities": {
+      "firstMatch": [ {
+         "browserName": "chrome",
+         "goog:chromeOptions": {
+            "args": [ "--disable-blink-features=AutomationControlled", "--disable-infobars", "--start-maximized", "--disable-extensions", "--disable-notifications", "--remote-allow-origins=*" ],
+            "extensions": [  ]
+         },
+         "goog:loggingPrefs": {
+            "browser": "ALL",
+            "driver": "ALL"
+         }
+      } ]
+   }
+}
+[1770808949.094][INFO]: Browser search. Trying... C:\Users\suchi\.cache\selenium\chromedriver\win64\144.0.7559.133\chrome.exe
+[1770808949.095][INFO]: Browser search. Trying... C:\Users\suchi\.cache\selenium\chromedriver\win64\144.0.7559.133\chrome.exe
+[1770808949.095][INFO]: Browser search. Trying... C:\Users\suchi\.cache\selenium\chromedriver\win64\144.0.7559.133\chromium.exe
+[1770808949.096][INFO]: Browser search. Trying... C:\Users\suchi\AppData\Local\Google\Chrome\Application\chrome.exe
+[1770808949.096][INFO]: Browser search. Trying... C:\Program Files\Google\Chrome\Application\chrome.exe
+[1770808949.096][INFO]: Browser search. Found at  C:\Program Files\Google\Chrome\Application\chrome.exe
+[1770808949.100][INFO]: Populating Preferences file: {
+   "alternate_error_pages": {
+      "enabled": false
+   },
+   "autofill": {
+      "enabled": false
+   },
+   "browser": {
+      "check_default_browser": false
+   },
+   "distribution": {
+      "import_bookmarks": false,
+      "import_history": false,
+      "import_search_engine": false,
+      "make_chrome_default_for_user": false,
+      "skip_first_run_ui": true
+   },
+   "dns_prefetching": {
+      "enabled": false
+   },
+   "profile": {
+      "content_settings": {
+         "pattern_pairs": {
+            "https://*,*": {
+               "media-stream": {
+                  "audio": "Default",
+                  "video": "Default"
+               }
+            }
+         }
+      },
+      "default_content_setting_values": {
+         "geolocation": 1
+      },
+      "default_content_settings": {
+         "geolocation": 1,
+         "mouselock": 1,
+         "notifications": 1,
+         "popups": 1,
+         "ppapi-broker": 1
+      },
+      "password_manager_enabled": false
+   },
+   "safebrowsing": {
+      "enabled": false
+   },
+   "search": {
+      "suggest_enabled": false
+   },
+   "translate": {
+      "enabled": false
+   }
+}
+[1770808949.101][INFO]: Populating Local State file: {
+   "background_mode": {
+      "enabled": false
+   },
+   "ssl": {
+      "rev_checking": {
+         "enabled": false
+      }
+   }
+}
+[1770808949.102][INFO]: ChromeDriver supports communication with Chrome via pipes. This is more reliable and more secure.
+[1770808949.102][INFO]: Use the --remote-debugging-pipe Chrome switch instead of the default --remote-debugging-port to enable this communication mode.
+[1770808949.103][INFO]: Launching chrome: "C:\Program Files\Google\Chrome\Application\chrome.exe" --allow-pre-commit-input --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-blink-features=AutomationControlled --disable-client-side-phishing-detection --disable-default-apps --disable-extensions --disable-features=IgnoreDuplicateNavs,Prewarm --disable-hang-monitor --disable-infobars --disable-notifications --disable-popup-blocking --disable-prompt-on-repost --disable-sync --enable-automation --enable-logging --log-level=0 --no-first-run --no-service-autorun --password-store=basic --remote-allow-origins=* --remote-debugging-port=0 --start-maximized --test-type=webdriver --use-mock-keychain --user-data-dir="C:\Users\suchi\AppData\Local\Temp\scoped_dir18872_1321907686" data:,
+[1770808949.749][INFO]: resolved localhost to ["::1","127.0.0.1"]
+[1770808949.755][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE InitSession {
+   "capabilities": {
+      "acceptInsecureCerts": false,
+      "browserName": "chrome",
+      "browserVersion": "144.0.7559.133",
+      "chrome": {
+         "chromedriverVersion": "144.0.7559.133 (7da823b1d594d1b49797911900e003ec96a8c0e7-refs/branch-heads/7559@{#4253})",
+         "userDataDir": "C:\\Users\\suchi\\AppData\\Local\\Temp\\scoped_dir18872_1321907686"
+      },
+      "fedcm:accounts": true,
+      "goog:chromeOptions": {
+         "debuggerAddress": "localhost:54736"
+      },
+      "goog:processID": 2284,
+      "networkConnectionEnabled": false,
+      "pageLoadStrategy": "normal",
+      "platformName": "windows",
+      "proxy": {
+      },
+      "setWindowRect": true,
+      "strictFileInteractability": false,
+      "timeouts": {
+         "implicit": 0,
+         "pageLoad": 300000,
+         "script": 30000
+      },
+      "unhandledPromptBehavior": "dismiss and notify",
+      "webauthn:extension:credBlob": true,
+      "webauthn:extension:largeBlob": true,
+      "webauthn:extension:minPinLength": true,
+      "webauthn:extension:prf": true,
+      "~~~": "..."
+   },
+   "sessionId": "be3b9a981f17b95c065924ecc7a2f611"
+}
+[1770808949.885][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND SetTimeouts {
+   "implicit": 30000
+}
+[1770808949.885][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE SetTimeouts
+[1770808949.890][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND GetTitle {
+}
+[1770808949.890][INFO]: Waiting for pending navigations...
+[1770808949.891][INFO]: Done waiting for pending navigations. Status: ok
+[1770808949.894][INFO]: Waiting for pending navigations...
+[1770808949.894][INFO]: Done waiting for pending navigations. Status: ok
+[1770808949.894][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE GetTitle ""
+[1770808949.899][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND Navigate {
+   "url": "https://stackoverflow.com/"
+}
+[1770808949.899][INFO]: Waiting for pending navigations...
+[1770808949.899][INFO]: Done waiting for pending navigations. Status: ok
+[1770808950.558][INFO]: Waiting for pending navigations...
+[1770808953.999][INFO]: Done waiting for pending navigations. Status: ok
+[1770808954.000][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE Navigate
+[1770808957.015][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND GetUrl {
+}
+[1770808957.020][INFO]: Waiting for pending navigations...
+[1770808957.022][INFO]: Done waiting for pending navigations. Status: ok
+[1770808957.026][INFO]: Waiting for pending navigations...
+[1770808957.026][INFO]: Done waiting for pending navigations. Status: ok
+[1770808957.027][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE GetUrl "https://stackoverflow.com/questions"
+[1770808957.031][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND GetTitle {
+}
+[1770808957.031][INFO]: Waiting for pending navigations...
+[1770808957.031][INFO]: Done waiting for pending navigations. Status: ok
+[1770808957.035][INFO]: Waiting for pending navigations...
+[1770808957.035][INFO]: Done waiting for pending navigations. Status: ok
+[1770808957.035][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE GetTitle "Newest Questions - Stack Overflow"
+[1770808957.039][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND Navigate {
+   "url": "https://stackoverflow.com/"
+}
+[1770808957.039][INFO]: Waiting for pending navigations...
+[1770808957.039][INFO]: Done waiting for pending navigations. Status: ok
+[1770808957.230][INFO]: Waiting for pending navigations...
+[1770808957.598][INFO]: Done waiting for pending navigations. Status: ok
+[1770808957.598][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE Navigate
+[1770808957.613][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND FindElement {
+   "using": "css selector",
+   "value": "*[name='q']"
+}
+[1770808957.613][INFO]: Waiting for pending navigations...
+[1770808957.613][INFO]: Done waiting for pending navigations. Status: ok
+[1770808987.621][INFO]: Waiting for pending navigations...
+[1770808987.622][INFO]: Done waiting for pending navigations. Status: ok
+[1770808987.622][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE FindElement ERROR no such element: Unable to locate element: {"method":"css selector","selector":"*[name='q']"}
+  (Session info: chrome=144.0.7559.133)
+[1770808987.639][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND GetTitle {
+}
+[1770808987.639][INFO]: Waiting for pending navigations...
+[1770808987.639][INFO]: Done waiting for pending navigations. Status: ok
+[1770808987.643][INFO]: Waiting for pending navigations...
+[1770808987.643][INFO]: Done waiting for pending navigations. Status: ok
+[1770808987.643][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE GetTitle "Just a moment..."
+[1770808987.648][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND Navigate {
+   "url": "https://stackoverflow.com/tags"
+}
+[1770808987.648][INFO]: Waiting for pending navigations...
+[1770808987.648][INFO]: Done waiting for pending navigations. Status: ok
+[1770808987.789][INFO]: Waiting for pending navigations...
+[1770808988.058][INFO]: Done waiting for pending navigations. Status: ok
+[1770808988.058][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE Navigate
+[1770808988.064][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND FindElement {
+   "using": "css selector",
+   "value": "#onetrust\\-accept\\-btn\\-handler"
+}
+[1770808988.064][INFO]: Waiting for pending navigations...
+[1770808988.065][INFO]: Done waiting for pending navigations. Status: ok
+[1770809018.067][INFO]: Waiting for pending navigations...
+[1770809018.068][INFO]: Done waiting for pending navigations. Status: ok
+[1770809018.068][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE FindElement ERROR no such element: Unable to locate element: {"method":"css selector","selector":"#onetrust\-accept\-btn\-handler"}
+  (Session info: chrome=144.0.7559.133)
+[1770809018.074][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND FindElement {
+   "using": "link text",
+   "value": "javascript"
+}
+[1770809018.074][INFO]: Waiting for pending navigations...
+[1770809018.074][INFO]: Done waiting for pending navigations. Status: ok
+[1770809048.120][INFO]: Waiting for pending navigations...
+[1770809048.121][INFO]: Done waiting for pending navigations. Status: ok
+[1770809048.121][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE FindElement ERROR no such element: Unable to locate element: {"method":"link text","selector":"javascript"}
+  (Session info: chrome=144.0.7559.133)
+[1770809048.127][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND GetTitle {
+}
+[1770809048.127][INFO]: Waiting for pending navigations...
+[1770809048.128][INFO]: Done waiting for pending navigations. Status: ok
+[1770809048.131][INFO]: Waiting for pending navigations...
+[1770809048.131][INFO]: Done waiting for pending navigations. Status: ok
+[1770809048.131][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE GetTitle "Just a moment..."
+[1770809048.139][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND Navigate {
+   "url": "https://stackoverflow.com/questions"
+}
+[1770809048.139][INFO]: Waiting for pending navigations...
+[1770809048.139][INFO]: Done waiting for pending navigations. Status: ok
+[1770809048.175][INFO]: Waiting for pending navigations...
+[1770809048.294][INFO]: Done waiting for pending navigations. Status: ok
+[1770809048.294][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE Navigate
+[1770809053.311][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND FindElement {
+   "using": "xpath",
+   "value": "//a[contains(@href,'tab=Votes')]"
+}
+[1770809053.317][INFO]: Waiting for pending navigations...
+[1770809053.317][INFO]: Done waiting for pending navigations. Status: ok
+[1770809053.330][INFO]: Waiting for pending navigations...
+[1770809053.331][INFO]: Done waiting for pending navigations. Status: ok
+[1770809053.331][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "f.2C7C9BDF67E54270EC3694469F20DB92.d.48C9D448461FBF256B6B505532ADA3FE.e.74"
+}
+[1770809053.336][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND ClickElement {
+   "id": "f.2C7C9BDF67E54270EC3694469F20DB92.d.48C9D448461FBF256B6B505532ADA3FE.e.74"
+}
+[1770809053.336][INFO]: Waiting for pending navigations...
+[1770809053.336][INFO]: Done waiting for pending navigations. Status: ok
+[1770809083.360][INFO]: Waiting for pending navigations...
+[1770809083.360][INFO]: Done waiting for pending navigations. Status: ok
+[1770809083.360][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE ClickElement ERROR element not interactable
+  (Session info: chrome=144.0.7559.133)
+[1770809083.370][INFO]: [be3b9a981f17b95c065924ecc7a2f611] COMMAND Quit {
+}
+[1770809083.418][INFO]: [be3b9a981f17b95c065924ecc7a2f611] RESPONSE Quit
