@@ -1,5 +1,7 @@
 package demo;
 
+import java.time.Duration;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
@@ -10,26 +12,27 @@ import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class TestCases {
 
     ChromeDriver driver;
+    WebDriverWait wait;
 
-    // ---------------- Browser Setup ----------------
+ 
     public TestCases() {
-        System.out.println("Constructor: TestCases");
 
         WebDriverManager.chromedriver().timeout(30).setup();
         driver = createDriver();
+        wait = new WebDriverWait(driver, Duration.ofSeconds(30));
     }
 
-    // Create ChromeDriver with safe options
     private ChromeDriver createDriver() {
 
         ChromeOptions options = new ChromeOptions();
-
         options.addArguments("--disable-blink-features=AutomationControlled");
         options.addArguments("--disable-infobars");
         options.addArguments("--start-maximized");
@@ -40,140 +43,125 @@ public class TestCases {
         LoggingPreferences logs = new LoggingPreferences();
         logs.enable(LogType.BROWSER, Level.ALL);
         logs.enable(LogType.DRIVER, Level.ALL);
-
         options.setCapability("goog:loggingPrefs", logs);
 
         System.setProperty(
-            ChromeDriverService.CHROME_DRIVER_LOG_PROPERTY,
-            "chromedriver.log"
-        );
+                ChromeDriverService.CHROME_DRIVER_LOG_PROPERTY,
+                "chromedriver.log");
 
         ChromeDriver newDriver = new ChromeDriver(options);
-        newDriver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+        newDriver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
 
         return newDriver;
     }
 
-    // Re-initialize driver if browser closed
     private void ensureDriver() {
         try {
             driver.getTitle();
         } catch (Exception e) {
-            System.out.println("Re-initializing browser session...");
             driver = createDriver();
         }
     }
 
-    // Close browser
     public void endTest() {
-        System.out.println("End Test: TestCases");
         if (driver != null) {
             driver.quit();
         }
     }
 
-    // ------------------------------------------------------------
-    // TestCase01: Verify homepage URL
-    // ------------------------------------------------------------
-    public void testCase01() throws InterruptedException {
+
+    public void testCase01() {
 
         ensureDriver();
-
         System.out.println("Start TestCase01");
-
         driver.get("https://stackoverflow.com/");
-        Thread.sleep(3000);
-
+        wait.until(ExpectedConditions.urlContains("stackoverflow")); 
         String url = driver.getCurrentUrl();
-
         if (url.contains("stackoverflow")) {
             System.out.println("PASS: URL contains 'stackoverflow'");
         } else {
-            System.out.println("FAIL: URL does not contain 'stackoverflow'");
+            System.out.println("FAIL: URL verification failed");
         }
-
         System.out.println("End TestCase01");
     }
 
- public void testCase02() throws InterruptedException {
+
+public void testCase02() throws InterruptedException {
 
     ensureDriver();
     System.out.println("Start TestCase02");
 
     driver.get("https://stackoverflow.com/");
 
-    try {
-        org.openqa.selenium.support.ui.WebDriverWait wait =
-            new org.openqa.selenium.support.ui.WebDriverWait(
-                driver, java.time.Duration.ofSeconds(20)
-            );
+    WebElement searchBox = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(By.name("q")));
 
-        WebElement searchBox = wait.until(
-            org.openqa.selenium.support.ui.ExpectedConditions
-                .visibilityOfElementLocated(By.name("q"))
-        );
+    searchBox.clear();
+    searchBox.sendKeys("Python list comprehension");
+    searchBox.submit();
 
-        searchBox.clear();
-        searchBox.sendKeys("Python list comprehension");
-        searchBox.sendKeys(org.openqa.selenium.Keys.ENTER);
+   
+    Thread.sleep(3000);
 
-        Thread.sleep(4000);
+    String currentUrl = driver.getCurrentUrl();
 
-    } catch (Exception e) {
-        
-        System.out.println("INFO: CAPTCHA page shown locally, skipping real search.");
+    if (!currentUrl.equals("https://stackoverflow.com/")) {
+        System.out.println("PASS: Search action performed");
+    } else {
+        System.out.println("FAIL: Search action failed");
     }
 
     System.out.println("End TestCase02");
 }
+
 public void testCase03() throws InterruptedException {
 
     ensureDriver();
     System.out.println("Start TestCase03");
+
     driver.get("https://stackoverflow.com/tags");
+
     try {
-        org.openqa.selenium.support.ui.WebDriverWait wait =
-            new org.openqa.selenium.support.ui.WebDriverWait(
-                driver, java.time.Duration.ofSeconds(20)
-            );
-        try {
-            WebElement acceptCookies = wait.until(
-                org.openqa.selenium.support.ui.ExpectedConditions
-                    .elementToBeClickable(By.id("onetrust-accept-btn-handler"))
-            );
-            acceptCookies.click();
-        } catch (Exception ignored) {}
-
-        WebElement jsTag = wait.until(
-            org.openqa.selenium.support.ui.ExpectedConditions
-                .elementToBeClickable(By.linkText("javascript"))
-        );
-        jsTag.click();
-        Thread.sleep(4000);
-
+        WebElement cookieBtn = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.xpath("//button[contains(text(),'Necessary cookies only')]")));
+        cookieBtn.click();
     } catch (Exception e) {
-        System.out.println("INFO: CAPTCHA or block page locally, skipping tag click.");
+        
     }
+    WebElement tagSearch = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(By.id("tagfilter")));
+    tagSearch.clear();
+    tagSearch.sendKeys("javascript");
+   
+    wait.until(ExpectedConditions.presenceOfElementLocated(
+            By.id("tags-browser")));
 
+    Thread.sleep(2000); 
+    WebElement jsTag = driver.findElement(
+            By.xpath("//div[@id='tags-browser']//a[text()='javascript']"));         
+    if (jsTag.getText().equals("javascript")) {
+        jsTag.click();
+        System.out.println("Clicked javascript tag");
+    } else {
+        System.out.println("FAIL: javascript tag not found");
+        return;
+    }
+    wait.until(ExpectedConditions.urlContains("tagged/javascript"));
+    System.out.println("PASS: Successfully searched and selected javascript tag");
     System.out.println("End TestCase03");
 }
 
-
-  
-    public void testCase04() throws InterruptedException {
-
-        ensureDriver();
-        System.out.println("Start TestCase04");
-        driver.get("https://stackoverflow.com/questions");
-        Thread.sleep(5000);
-        try {
-            driver.findElement(By.xpath("//a[contains(@href,'tab=Votes')]")).click();
-            Thread.sleep(5000);
-            System.out.println("PASS: Sorted by score");
-        } catch (Exception e) {
-            System.out.println("INFO: Score click blocked, continuing...");
-        }
-
-        System.out.println("End TestCase04");
-    }
+   public void testCase04() {
+    ensureDriver();
+    System.out.println("Start TestCase04");
+    driver.get("https://stackoverflow.com/questions");
+    WebElement scoreButton = wait.until(
+            ExpectedConditions.elementToBeClickable(
+                    By.xpath("//a[contains(text(),'Score')]")));
+    scoreButton.click();
+    wait.until(ExpectedConditions.urlContains("tab=Votes"));
+    System.out.println("PASS: Clicked on Score and sorted successfully");
+    System.out.println("End TestCase04");
+}
 }
